@@ -15,6 +15,9 @@ class AppButton extends StatelessWidget {
   final Widget? child;
   final Alignment? alignment;
   final VoidCallback? onTap;
+  final Widget? preIcon;
+  final Widget? postIcon;
+  final Widget? textWidget;
 
   const AppButton({
     super.key,
@@ -32,6 +35,9 @@ class AppButton extends StatelessWidget {
     this.alignment = Alignment.center,
     this.text,
     this.onTap,
+    this.preIcon,
+    this.postIcon,
+    this.textWidget,
   });
 
   @override
@@ -70,6 +76,9 @@ class AppButton extends StatelessWidget {
                       enabled: enabled,
                       textColor: textColor,
                       child: child,
+                      preIcon: preIcon,
+                      postIcon: postIcon,
+                      textWidget: textWidget,
                     ),
                   )
                 : _ButtonChild(
@@ -78,6 +87,9 @@ class AppButton extends StatelessWidget {
                     enabled: enabled,
                     textColor: textColor,
                     child: child,
+                    preIcon: preIcon,
+                    postIcon: postIcon,
+                    textWidget: textWidget,
                   ),
           ),
         ),
@@ -92,6 +104,9 @@ class _ButtonChild extends StatelessWidget {
   final double? fontSize;
   final bool enabled;
   final Color? textColor;
+  final Widget? preIcon;
+  final Widget? postIcon;
+  final Widget? textWidget;
 
   const _ButtonChild({
     required this.child,
@@ -99,21 +114,67 @@ class _ButtonChild extends StatelessWidget {
     required this.fontSize,
     required this.enabled,
     required this.textColor,
+    this.preIcon,
+    this.postIcon,
+    this.textWidget,
   });
 
   @override
   Widget build(BuildContext context) {
-    return child ??
-        Text(
-          text ?? '',
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            fontWeight: FontWeight.bold,
-            fontSize: fontSize,
-            color: enabled
-                ? textColor ?? Theme.of(context).colorScheme.onPrimary
-                : Theme.of(context).colorScheme.outline,
-          ),
+    if (child != null) {
+      return child!;
+    }
+
+    final hasText = text != null && text!.isNotEmpty;
+    final hasTextWidget = textWidget != null;
+
+    Widget buildMainText() {
+      final defaultText = Text(
+        text ?? '',
+        overflow: TextOverflow.ellipsis,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          fontWeight: FontWeight.bold,
+          fontSize: fontSize,
+          color: enabled
+              ? textColor ?? Theme.of(context).colorScheme.onPrimary
+              : Theme.of(context).colorScheme.outline,
+        ),
+      );
+
+      if (hasText && hasTextWidget) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            textWidget!,
+            const SizedBox(width: 8),
+            defaultText,
+          ],
         );
+      } else if (hasTextWidget) {
+        return textWidget!;
+      } else {
+        return defaultText;
+      }
+    }
+
+    if (preIcon != null || postIcon != null) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (preIcon != null) ...[
+            preIcon!,
+            if (hasText || hasTextWidget) const SizedBox(width: 8),
+          ],
+          if (hasText || hasTextWidget) buildMainText(),
+          if (postIcon != null) ...[
+            if (hasText || hasTextWidget) const SizedBox(width: 8),
+            postIcon!,
+          ],
+        ],
+      );
+    }
+
+    return buildMainText();
   }
 }
