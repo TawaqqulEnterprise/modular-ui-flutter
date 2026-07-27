@@ -193,6 +193,28 @@ class _AppTextFieldState extends State<AppTextField> {
                       ),
                     )
                   : InputBorder.none,
+              focusedErrorBorder: widget.showBorder
+                  ? OutlineInputBorder(
+                borderRadius: BorderRadius.all(
+                  Radius.circular(widget.borderRadius),
+                ),
+                borderSide: BorderSide(
+                  width: 0.5,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              )
+                  : InputBorder.none,
+              errorBorder: widget.showBorder
+                  ? OutlineInputBorder(
+                borderRadius: BorderRadius.all(
+                  Radius.circular(widget.borderRadius),
+                ),
+                borderSide: BorderSide(
+                  width: 0.5,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              )
+                  : InputBorder.none,
               enabledBorder: widget.showBorder
                   ? OutlineInputBorder(
                       borderRadius: BorderRadius.all(

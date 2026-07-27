@@ -14,6 +14,7 @@ class AppDropDown<T> extends StatelessWidget {
   final String Function(Set<T> values)? selectedValuesTextBuilder;
   final String Function(T value)? itemLabelBuilder;
   final double borderRadius;
+  final bool showBorder;
 
   final String? Function(T?)? validator;
   final void Function(T?)? onSaved;
@@ -32,6 +33,7 @@ class AppDropDown<T> extends StatelessWidget {
     this.selectedValuesTextBuilder,
     this.itemLabelBuilder,
     this.borderRadius = 8.0,
+    this.showBorder = true,
     this.validator,
     this.onSaved,
   }) : isMultiSelect = false;
@@ -49,6 +51,7 @@ class AppDropDown<T> extends StatelessWidget {
     this.selectedValuesTextBuilder,
     this.itemLabelBuilder,
     this.borderRadius = 8.0,
+    this.showBorder = true,
     this.validator,
     this.onSaved,
   }) : selectedValue = null,
@@ -90,33 +93,61 @@ class AppDropDown<T> extends StatelessWidget {
         color: Theme.of(context).colorScheme.outlineVariant,
       ),
       contentPadding: contentPadding,
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(borderRadius),
-        ),
-        borderSide: BorderSide(
-          width: 0.5,
-          color: Theme.of(context).colorScheme.primaryContainer,
-        ),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(borderRadius),
-        ),
-        borderSide: BorderSide(
-          width: 0.5,
-          color: Theme.of(context).colorScheme.primaryContainer,
-        ),
-      ),
-      disabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(borderRadius),
-        ),
-        borderSide: BorderSide(
-          width: 0.5,
-          color: Theme.of(context).colorScheme.surfaceDim,
-        ),
-      ),
+      focusedBorder: showBorder
+          ? OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(borderRadius),
+              ),
+              borderSide: BorderSide(
+                width: 0.5,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            )
+          : InputBorder.none,
+      enabledBorder: showBorder
+          ? OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(borderRadius),
+              ),
+              borderSide: BorderSide(
+                width: 0.5,
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+              ),
+            )
+          : InputBorder.none,
+      disabledBorder: showBorder
+          ? OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(borderRadius),
+              ),
+              borderSide: BorderSide(
+                width: 0.5,
+                color: Theme.of(context).colorScheme.surfaceDim,
+              ),
+            )
+          : InputBorder.none,
+      errorBorder: showBorder
+          ? OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(borderRadius),
+              ),
+              borderSide: BorderSide(
+                width: 0.5,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            )
+          : InputBorder.none,
+      focusedErrorBorder: showBorder
+          ? OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(borderRadius),
+              ),
+              borderSide: BorderSide(
+                width: 0.5,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            )
+          : InputBorder.none,
     );
   }
 
