@@ -183,8 +183,12 @@ class _SingleSelectDropDown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasMatch = dropdown.selectedValue != null &&
+        dropdown.dropdownItems.any((item) => item.value == dropdown.selectedValue);
+    final initialVal = hasMatch ? dropdown.selectedValue : null;
+
     return DropdownButtonFormField<T>(
-      initialValue: dropdown.selectedValue,
+      initialValue: initialVal,
       onChanged: dropdown.onChanged,
       validator: dropdown.validator,
       onSaved: dropdown.onSaved,
