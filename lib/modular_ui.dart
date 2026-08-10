@@ -16,3 +16,4 @@ export 'src/feedback/app_empty_state.dart';
 export 'src/feedback/app_error_widget.dart';
 export 'src/feedback/app_progress_indicator.dart';
 export 'src/feedback/app_loading_more_indicator.dart';
+export 'src/layout/modular_grid.dart';
