@@ -14,7 +14,7 @@ class RCol {
   RCol({
     this.xs = 12,
     this.sm,
-    this.md,
+    this.md = 6,
     this.lg,
     this.xl,
     required this.child,
