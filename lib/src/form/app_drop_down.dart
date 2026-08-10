@@ -188,6 +188,7 @@ class _SingleSelectDropDown<T> extends StatelessWidget {
     final initialVal = hasMatch ? dropdown.selectedValue : null;
 
     return DropdownButtonFormField<T>(
+      isExpanded: true,
       initialValue: initialVal,
       onChanged: dropdown.onChanged,
       validator: dropdown.validator,
