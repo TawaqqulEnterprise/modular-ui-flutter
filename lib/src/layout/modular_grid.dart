@@ -32,7 +32,7 @@ class RRow extends StatelessWidget {
     super.key,
     required this.children,
     this.crossAxisAlignment = CrossAxisAlignment.start,
-    this.margin = const EdgeInsets.all(4.0),
+    this.margin = const EdgeInsets.all(2.0),
   });
 
   @override
