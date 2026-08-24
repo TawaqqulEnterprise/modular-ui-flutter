@@ -14,7 +14,7 @@ class RCol {
   RCol({
     this.xs = 12,
     this.sm,
-    this.md = 6,
+    this.md,
     this.lg,
     this.xl,
     required this.child,
@@ -32,7 +32,7 @@ class RRow extends StatelessWidget {
     super.key,
     required this.children,
     this.crossAxisAlignment = CrossAxisAlignment.start,
-    this.margin = const EdgeInsets.all(2.0),
+    this.margin = const EdgeInsets.fromLTRB(2.0, 0.0, 2.0, 8.0),
   });
 
   @override
@@ -42,7 +42,7 @@ class RRow extends StatelessWidget {
       children: children.map((col) => ResponsiveGridCol(
         xs: col.xs,
         sm: col.sm,
-        md: col.md,
+        md: col.md??(12/children.length).floor(),
         lg: col.lg,
         xl: col.xl,
         child: Container(
