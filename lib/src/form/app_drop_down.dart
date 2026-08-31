@@ -93,6 +93,7 @@ class AppDropDown<T> extends StatelessWidget {
         color: Theme.of(context).colorScheme.outlineVariant,
       ),
       contentPadding: contentPadding,
+      constraints: const BoxConstraints(minHeight: 52, maxHeight: 52),
       focusedBorder: showBorder
           ? OutlineInputBorder(
               borderRadius: BorderRadius.all(
