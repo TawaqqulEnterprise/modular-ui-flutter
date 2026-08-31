@@ -182,7 +182,6 @@ class _AppTextFieldState extends State<AppTextField> {
                 color: Theme.of(context).colorScheme.outlineVariant,
               ),
               contentPadding: widget.contentPadding,
-              constraints: widget.maxLines == 1 ? const BoxConstraints(minHeight: 52, maxHeight: 52) : null,
               focusedBorder: widget.showBorder
                   ? OutlineInputBorder(
                       borderRadius: BorderRadius.all(

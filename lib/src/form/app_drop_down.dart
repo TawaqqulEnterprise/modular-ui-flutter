@@ -47,7 +47,7 @@ class AppDropDown<T> extends StatelessWidget {
     this.labelText,
     this.hintText,
     this.fontSize = 14,
-    this.contentPadding = const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+    this.contentPadding = const EdgeInsets.symmetric(horizontal: 18, vertical: 0),
     this.selectedValuesTextBuilder,
     this.itemLabelBuilder,
     this.borderRadius = 8.0,
@@ -92,8 +92,10 @@ class AppDropDown<T> extends StatelessWidget {
         fontSize: fontSize,
         color: Theme.of(context).colorScheme.outlineVariant,
       ),
-      contentPadding: contentPadding,
-      constraints: const BoxConstraints(minHeight: 52, maxHeight: 52),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: contentPadding.horizontal / 2,
+        vertical: 14, // Adjusted to match AppTextField visually
+      ),
       focusedBorder: showBorder
           ? OutlineInputBorder(
               borderRadius: BorderRadius.all(
