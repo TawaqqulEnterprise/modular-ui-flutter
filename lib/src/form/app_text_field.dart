@@ -39,7 +39,11 @@ class AppTextField extends StatefulWidget {
 
   final String? Function(String?)? validator;
   final void Function(String?)? onSaved;
+  final ValueChanged<String>? onSubmitted;
   final FocusNode? focusNode;
+  final Color? fillColor;
+  final Color? borderColor;
+  final double borderWidth;
 
   const AppTextField({
     super.key,
@@ -60,7 +64,7 @@ class AppTextField extends StatefulWidget {
     this.labelText,
     this.prefixWidget,
     this.suffixWidget,
-    this.contentPadding = const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+    this.contentPadding = const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
     this.onChanged,
     this.onEditingComplete,
     this.onTapClearButton,
@@ -69,10 +73,14 @@ class AppTextField extends StatefulWidget {
     this.showBorder = true,
     this.type = AppTextFieldType.general,
     this.currencyCode = 'Rp',
-    this.borderRadius = 8.0,
+    this.borderRadius = 12.0,
     this.validator,
     this.onSaved,
+    this.onSubmitted,
     this.focusNode,
+    this.fillColor,
+    this.borderColor,
+    this.borderWidth = 1.5,
   });
 
   @override
@@ -147,6 +155,7 @@ class _AppTextFieldState extends State<AppTextField> {
             controller: textEditingController,
             onChanged: onChanged,
             onEditingComplete: widget.onEditingComplete,
+            onFieldSubmitted: widget.onSubmitted,
             validator: widget.validator,
             onSaved: widget.onSaved,
             focusNode: widget.focusNode,
@@ -156,7 +165,7 @@ class _AppTextFieldState extends State<AppTextField> {
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: widget.fontSize,
               fontWeight: FontWeight.w600,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              color: const Color(0xFF0F2B3A),
             ),
             cursorColor: Theme.of(context).colorScheme.primary,
             cursorWidth: 1.5,
@@ -173,13 +182,13 @@ class _AppTextFieldState extends State<AppTextField> {
               counterText: widget.showCounter ? null : '',
               isDense: true,
               filled: true,
-              fillColor: Theme.of(context).colorScheme.surface,
+              fillColor: widget.fillColor ?? Theme.of(context).colorScheme.surface,
               prefixIcon: prefix(context),
               suffixIcon: suffix(context),
               hintText: widget.hintText,
               hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontSize: widget.fontSize,
-                color: Theme.of(context).colorScheme.outlineVariant,
+                color: const Color(0xFF94A3B8),
               ),
               contentPadding: widget.contentPadding,
               focusedBorder: widget.showBorder
@@ -188,7 +197,7 @@ class _AppTextFieldState extends State<AppTextField> {
                         Radius.circular(widget.borderRadius),
                       ),
                       borderSide: BorderSide(
-                        width: 0.5,
+                        width: widget.borderWidth,
                         color: Theme.of(context).colorScheme.primary,
                       ),
                     )
@@ -199,8 +208,8 @@ class _AppTextFieldState extends State<AppTextField> {
                   Radius.circular(widget.borderRadius),
                 ),
                 borderSide: BorderSide(
-                  width: 0.5,
-                  color: Theme.of(context).colorScheme.primary,
+                  width: widget.borderWidth,
+                  color: const Color(0xFFE11D48),
                 ),
               )
                   : InputBorder.none,
@@ -210,8 +219,8 @@ class _AppTextFieldState extends State<AppTextField> {
                   Radius.circular(widget.borderRadius),
                 ),
                 borderSide: BorderSide(
-                  width: 0.5,
-                  color: Theme.of(context).colorScheme.primary,
+                  width: widget.borderWidth,
+                  color: const Color(0xFFE11D48),
                 ),
               )
                   : InputBorder.none,
@@ -221,8 +230,8 @@ class _AppTextFieldState extends State<AppTextField> {
                         Radius.circular(widget.borderRadius),
                       ),
                       borderSide: BorderSide(
-                        width: 0.5,
-                        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        width: widget.borderWidth,
+                        color: widget.borderColor ?? const Color(0xFFDDE3EA),
                       ),
                     )
                   : InputBorder.none,
@@ -232,8 +241,8 @@ class _AppTextFieldState extends State<AppTextField> {
                         Radius.circular(widget.borderRadius),
                       ),
                       borderSide: BorderSide(
-                        width: 0.5,
-                        color: Theme.of(context).colorScheme.surfaceDim,
+                        width: widget.borderWidth,
+                        color: const Color(0xFFE2E8F0),
                       ),
                     )
                   : InputBorder.none,

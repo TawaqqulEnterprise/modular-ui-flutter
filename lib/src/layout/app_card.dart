@@ -30,10 +30,10 @@ class AppCard extends StatelessWidget {
       margin: margin,
       padding: padding,
       decoration: BoxDecoration(
-        color: color ?? Theme.of(context).cardColor,
+        color: color ?? Colors.white,
         borderRadius: BorderRadius.circular(borderRadius),
         border: Border.all(
-          color: borderColor ?? Theme.of(context).dividerColor,
+          color: borderColor ?? const Color(0xFFDDE3EA),
         ),
       ),
       child: Column(

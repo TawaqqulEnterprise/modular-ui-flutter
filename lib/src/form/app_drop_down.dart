@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AppDropDown<T> extends StatelessWidget {
   final T? selectedValue;
@@ -27,7 +28,7 @@ class AppDropDown<T> extends StatelessWidget {
     required this.onChanged,
     this.enabled = true,
     this.labelText,
-    this.hintText,
+    this.hintText = 'Select',
     this.fontSize = 14,
     this.contentPadding = const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
     this.selectedValuesTextBuilder,
@@ -45,7 +46,7 @@ class AppDropDown<T> extends StatelessWidget {
     required this.onChanged,
     this.enabled = true,
     this.labelText,
-    this.hintText,
+    this.hintText = 'Select',
     this.fontSize = 14,
     this.contentPadding = const EdgeInsets.symmetric(horizontal: 18, vertical: 0),
     this.selectedValuesTextBuilder,
@@ -193,6 +194,13 @@ class _SingleSelectDropDown<T> extends StatelessWidget {
     return DropdownButtonFormField<T>(
       isExpanded: true,
       initialValue: initialVal,
+      hint: Text(
+        dropdown.hintText ?? 'Select'.tr,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          fontSize: dropdown.fontSize,
+          color: Theme.of(context).colorScheme.outlineVariant,
+        ),
+      ),
       onChanged: dropdown.onChanged,
       validator: dropdown.validator,
       onSaved: dropdown.onSaved,

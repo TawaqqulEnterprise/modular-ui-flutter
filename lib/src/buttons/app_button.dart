@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import '../responsive/app_responsive.dart';
 
 class AppButton extends StatelessWidget {
   final double? width;
   final double? height;
   final double? fontSize;
   final BorderRadius? borderRadius;
-  final EdgeInsets padding;
+  final EdgeInsets? padding;
+  final AppButtonSize size;
   final bool enabled;
   final String? text;
   final Color? buttonColor;
@@ -25,7 +27,8 @@ class AppButton extends StatelessWidget {
     this.height,
     this.fontSize,
     this.borderRadius,
-    this.padding = const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+    this.padding,
+    this.size = AppButtonSize.md,
     this.enabled = true,
     this.buttonColor,
     this.disabledButtonColor,
@@ -42,24 +45,30 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final defaultRadius = BorderRadius.circular(8);
+    final metrics = context.btn.forSize(size);
+    final effectiveRadius =
+        borderRadius ?? BorderRadius.circular(metrics.borderRadius);
+    final effectivePadding = padding ?? metrics.padding;
+    final effectiveHeight = height ?? metrics.height;
+    final effectiveFontSize = fontSize ?? metrics.fontSize;
+
     return Opacity(
       opacity: enabled ? 1.0 : 0.5,
       child: Material(
-        borderRadius: borderRadius ?? defaultRadius,
+        borderRadius: effectiveRadius,
         child: InkWell(
           onTap: enabled ? onTap : null,
           splashFactory: InkRipple.splashFactory,
-          borderRadius: borderRadius ?? defaultRadius,
+          borderRadius: effectiveRadius,
           child: Ink(
             width: width,
-            height: height,
-            padding: padding,
+            height: effectiveHeight,
+            padding: effectivePadding,
             decoration: BoxDecoration(
               color: enabled
                   ? buttonColor ?? Theme.of(context).colorScheme.primary
                   : disabledButtonColor ?? Theme.of(context).colorScheme.surfaceDim,
-              borderRadius: borderRadius ?? defaultRadius,
+              borderRadius: effectiveRadius,
               border: Border.all(
                 width: 1,
                 color: enabled
@@ -72,7 +81,7 @@ class AppButton extends StatelessWidget {
                     alignment: alignment!,
                     child: _ButtonChild(
                       text: text,
-                      fontSize: fontSize,
+                      fontSize: effectiveFontSize,
                       enabled: enabled,
                       textColor: textColor,
                       child: child,
@@ -83,7 +92,7 @@ class AppButton extends StatelessWidget {
                   )
                 : _ButtonChild(
                     text: text,
-                    fontSize: fontSize,
+                    fontSize: effectiveFontSize,
                     enabled: enabled,
                     textColor: textColor,
                     child: child,
